@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# Run the sound loop in the background
+# nohup runs the command even if the user logs out or terminal closes
+# sleep 1, runs the while loop every second
+nohup bash -c 'while :; do
+    afplay /System/Library/Sounds/Submarine.aiff
+    sleep 1
+done' >/dev/null 2>&1 &
+
+# redirects standard messages and error messages to void directory /dev/null
+# & Run this command in the background and immediately return control.
+
+# Exit cleanly so Jamf can complete the policy
+exit 0
